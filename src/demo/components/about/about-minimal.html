@@ -1,0 +1,63 @@
+<!-- ABOUT: MINIMAL — short copy, 4 large stat-like features. Fast, clean. -->
+<section class="section about-minimal" id="about">
+  <div class="section-inner">
+    <div class="about-minimal-grid reveal">
+      <div class="about-minimal-text">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="section-headline">{{ABOUT_HEADLINE}}</h2>
+        <p class="about-minimal-p">{{ABOUT_PARAGRAPH_1}}</p>
+        <a href="#contact" class="btn-primary" style="margin-top: var(--space-6)">Reserve a Table</a>
+      </div>
+      <div class="about-minimal-image">
+        <img src="{{ABOUT_IMAGE}}" alt="{{RESTAURANT_NAME}}" loading="lazy"/>
+      </div>
+    </div>
+    <div class="about-minimal-features reveal">
+      <div class="about-minimal-feature">
+        <div class="about-minimal-feature-icon">✦</div>
+        <div class="about-feature-title">{{FEATURE1_TITLE}}</div>
+        <div class="about-feature-desc">{{FEATURE1_DESC}}</div>
+      </div>
+      <div class="about-minimal-feature">
+        <div class="about-minimal-feature-icon">✦</div>
+        <div class="about-feature-title">{{FEATURE2_TITLE}}</div>
+        <div class="about-feature-desc">{{FEATURE2_DESC}}</div>
+      </div>
+      <div class="about-minimal-feature">
+        <div class="about-minimal-feature-icon">✦</div>
+        <div class="about-feature-title">{{FEATURE3_TITLE}}</div>
+        <div class="about-feature-desc">{{FEATURE3_DESC}}</div>
+      </div>
+      <div class="about-minimal-feature">
+        <div class="about-minimal-feature-icon">✦</div>
+        <div class="about-feature-title">{{FEATURE4_TITLE}}</div>
+        <div class="about-feature-desc">{{FEATURE4_DESC}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-minimal { background: var(--color-bg); }
+.about-minimal-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-density); align-items: center; margin-bottom: var(--space-9);
+}
+.about-minimal-p { color: var(--color-muted); font-size: var(--text-base); line-height: 1.85; }
+.about-minimal-image { overflow: hidden; border-radius: var(--radius-sm); }
+.about-minimal-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+.about-minimal-features {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-7);
+}
+.about-minimal-feature { text-align: center; padding: var(--space-5); }
+.about-minimal-feature-icon { font-size: var(--text-xl); color: var(--color-accent); margin-bottom: var(--space-3); display: block; }
+.about-feature-title { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.about-feature-desc { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2); line-height: 1.5; }
+@media (max-width: 900px) {
+  .about-minimal-grid { grid-template-columns: 1fr; }
+  .about-minimal-features { grid-template-columns: repeat(2, 1fr); }
+}
+</style>

@@ -1,0 +1,85 @@
+<!-- MENU: ASYMMETRIC — editorial, one large featured dish + grid of smaller. Premium. -->
+<section class="section menu-asym-section" id="menu">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">What We Serve</p>
+      <h2 class="section-headline">{{MENU_HEADLINE}}</h2>
+      <p class="section-sub">{{MENU_SUBTEXT}}</p>
+    </div>
+    <div class="menu-asym">
+      <div class="menu-asym-featured reveal">
+        <img src="{{DISH1_IMAGE}}" alt="{{DISH1_NAME}}" loading="lazy"/>
+        <div class="menu-asym-featured-body">
+          <span class="menu-card-tag">{{DISH1_TAG}}</span>
+          <div class="menu-asym-featured-name">{{DISH1_NAME}}</div>
+          <div class="menu-card-desc">{{DISH1_DESC}}</div>
+          <div class="menu-card-price">{{DISH1_PRICE}}</div>
+        </div>
+      </div>
+      <div class="menu-asym-grid">
+        <div class="menu-asym-item reveal">
+          <img src="{{DISH2_IMAGE}}" alt="{{DISH2_NAME}}" loading="lazy"/>
+          <div class="menu-card-overlay">
+            <span class="menu-card-tag">{{DISH2_TAG}}</span>
+            <div class="menu-card-name">{{DISH2_NAME}}</div>
+            <div class="menu-card-price">{{DISH2_PRICE}}</div>
+          </div>
+        </div>
+        <div class="menu-asym-item reveal">
+          <img src="{{DISH3_IMAGE}}" alt="{{DISH3_NAME}}" loading="lazy"/>
+          <div class="menu-card-overlay">
+            <span class="menu-card-tag">{{DISH3_TAG}}</span>
+            <div class="menu-card-name">{{DISH3_NAME}}</div>
+            <div class="menu-card-price">{{DISH3_PRICE}}</div>
+          </div>
+        </div>
+        <div class="menu-asym-item reveal">
+          <img src="{{DISH4_IMAGE}}" alt="{{DISH4_NAME}}" loading="lazy"/>
+          <div class="menu-card-overlay">
+            <span class="menu-card-tag">{{DISH4_TAG}}</span>
+            <div class="menu-card-name">{{DISH4_NAME}}</div>
+            <div class="menu-card-price">{{DISH4_PRICE}}</div>
+          </div>
+        </div>
+        <div class="menu-asym-item reveal">
+          <img src="{{DISH5_IMAGE}}" alt="{{DISH5_NAME}}" loading="lazy"/>
+          <div class="menu-card-overlay">
+            <span class="menu-card-tag">{{DISH5_TAG}}</span>
+            <div class="menu-card-name">{{DISH5_NAME}}</div>
+            <div class="menu-card-price">{{DISH5_PRICE}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu-asym-section { background: var(--color-surface); }
+.menu-asym { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2px; }
+.menu-asym-featured {
+  position: relative; overflow: hidden; background: var(--color-bg);
+}
+.menu-asym-featured img { width: 100%; height: 100%; min-height: 500px; object-fit: cover; display: block; }
+.menu-asym-featured-body {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 60%);
+  padding: var(--space-8) var(--space-7);
+}
+.menu-asym-featured-name {
+  font-family: var(--font-display); font-size: var(--text-2xl);
+  font-weight: var(--heading-weight); color: #fff; line-height: 1.1;
+  margin: var(--space-2) 0 var(--space-2);
+}
+.menu-asym-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.menu-asym-item {
+  position: relative; overflow: hidden; aspect-ratio: 1;
+  background: var(--color-bg); cursor: pointer;
+}
+.menu-asym-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.menu-asym-item:hover img { transform: scale(1.05); }
+@media (max-width: 900px) {
+  .menu-asym { grid-template-columns: 1fr; }
+  .menu-asym-featured img { min-height: 300px; }
+}
+</style>

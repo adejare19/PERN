@@ -1,0 +1,91 @@
+<!-- Testimonials -->
+<section class="section testimonials" id="reviews">
+  <div class="testimonials-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">Guest Reviews</p>
+      <h2 class="section-headline">What Our <em>Guests</em> Say</h2>
+      <p class="section-sub">{{TESTIMONIALS_SUBTEXT}}</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">{{REVIEW1_TEXT}}</p>
+        <div class="testimonial-author">
+          <img src="{{REVIEW1_AVATAR}}" alt="{{REVIEW1_NAME}}" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">{{REVIEW1_NAME}}</div><div class="testimonial-meta">{{REVIEW1_META}}</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">{{REVIEW2_TEXT}}</p>
+        <div class="testimonial-author">
+          <img src="{{REVIEW2_AVATAR}}" alt="{{REVIEW2_NAME}}" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">{{REVIEW2_NAME}}</div><div class="testimonial-meta">{{REVIEW2_META}}</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">{{REVIEW3_TEXT}}</p>
+        <div class="testimonial-author">
+          <img src="{{REVIEW3_AVATAR}}" alt="{{REVIEW3_NAME}}" class="testimonial-avatar"/>
+          <div><div class="testimonial-name">{{REVIEW3_NAME}}</div><div class="testimonial-meta">{{REVIEW3_META}}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="eyebrow">Find Us</p>
+      <h2 class="section-headline">Visit <em>Us</em></h2>
+      <div class="contact-detail"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">{{ADDRESS}}</div></div></div>
+      <div class="contact-detail"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">{{PHONE}}</div></div></div>
+      <div class="contact-detail"><div class="contact-icon">🕐</div><div><div class="contact-label">Hours</div><div class="contact-value">{{HOURS}}</div></div></div>
+    </div>
+    <div class="contact-form">
+      <p class="eyebrow">Make a Reservation</p>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"/></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"/></div>
+        <div class="form-group"><label>Guests</label><select><option>1 Guest</option><option>2 Guests</option><option>3–4 Guests</option><option>5–8 Guests</option><option>9+ Guests</option></select></div>
+      </div>
+      <div class="form-group"><label>Special Requests</label><textarea placeholder="Dietary requirements, occasions..."></textarea></div>
+      <button class="form-submit">Reserve My Table</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <a href="#" class="footer-logo">{{RESTAURANT_NAME}}</a>
+  <div class="footer-links"><a href="#about">Story</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+  <p class="footer-copy">© {{YEAR}} {{RESTAURANT_NAME}}. All rights reserved.</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+  // Mobile nav
+  function toggleNav() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen ? '' : 'display:flex;flex-direction:column;position:absolute;top:64px;right:24px;background:var(--color-surface);padding:20px 32px;border:1px solid var(--color-border);gap:16px;z-index:200';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

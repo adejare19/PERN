@@ -1,0 +1,59 @@
+<!-- HERO: SPLIT — image right, text left. Premium/editorial. -->
+<section class="hero hero-split" id="home">
+  <div class="hero-split-text reveal">
+    <p class="eyebrow">{{LOCATION}} · Est. {{ESTABLISHED}}</p>
+    <h1 class="hero-split-headline">{{HERO_HEADLINE_LINE1}} <em>{{HERO_HEADLINE_LINE2}}</em></h1>
+    <p class="hero-split-sub">{{HERO_SUBTEXT}}</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn-ghost">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="hero-split-image">
+    <img src="{{HERO_IMAGE}}" alt="{{RESTAURANT_NAME}}"/>
+    <div class="hero-split-image-accent"></div>
+  </div>
+</section>
+
+<style>
+.hero-split {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.hero-split-text {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-10) var(--space-8) var(--space-10) var(--section-padding-x);
+}
+.hero-split-headline {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.5vw, 84px);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+  letter-spacing: -1px;
+}
+.hero-split-headline em { font-style: italic; color: var(--color-accent); }
+.hero-split-sub {
+  font-size: var(--text-md); color: var(--color-muted);
+  max-width: 420px; margin-bottom: var(--space-7);
+  line-height: var(--line-height-body);
+}
+.hero-split-image { position: relative; overflow: hidden; }
+.hero-split-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-split-image-accent {
+  position: absolute; bottom: -32px; left: -32px;
+  width: 50%; aspect-ratio: 1;
+  border: 1px solid var(--color-accent); opacity: 0.4; z-index: -1;
+}
+@media (max-width: 900px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-split-image { height: 50vh; }
+  .hero-split-text { padding: var(--space-9) var(--space-5); }
+  .hero-split-image-accent { display: none; }
+}
+</style>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desire Car Wash Experts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0C0B09;
+            --color-surface: #181510;
+            --color-border: rgba(255,255,255,0.07);
+            --color-text: #F6F0E6;
+            --color-muted: #8C7D68;
+            --color-accent: #C9A84C;
+            --font-display: 'Libre Baskerville', Georgia, serif;
+            --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+            --heading-weight: 700;
+            --body-weight: 400;
+            --line-height-heading: 1;
+            --line-height-body: 1.7;
+            --eyebrow-tracking: 2px;
+            --radius-sm: 0px;
+            --radius-md: 0px;
+            --radius-lg: 2px;
+            --section-padding-y: 56px;
+            --section-padding-x: 32px;
+            --gap-density: 32px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: var(--line-height-body);
+        }
+        
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            line-height: var(--line-height-heading);
+            font-weight: var(--heading-weight);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--color-surface);
+            padding: 16px var(--section-padding-x);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        nav a {
+            margin-left: 16px;
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: var(--body-weight);
+        }
+        
+        .hero {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: var(--section-padding-y) var(--section-padding-x);
+            background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAE5WM8TWOwoXxgtd_ZFf_Y9gT0-yXr3SPvXHRDB_l3JRIuEhWuURPxK-8USP4wK2nERdLdEXqsyga-7hPzS82H78vbw_BOGXD8AVEEvdiwtLYzNyvvW9q69a7Zz6pvc4ytHw7hw=w1920-h1080-k-no');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            color: var(--color-text);
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            text-align: left;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 24px;
+        }
+        
+        .cta-button {
+            padding: 12px 24px;
+            background-color: var(--color-accent);
+            border: none;
+            color: var(--color-bg);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        section {
+            padding: var(--section-padding-y) var(--section-padding-x);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--gap-density);
+        }
+        
+        .service-item {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .service-item h3 {
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+        
+        .service-item p {
+            color: var(--color-muted);
+        }
+        
+        .gallery {
+            display: flex;
+            overflow-x: scroll;
+            gap: var(--gap-density);
+        }
+        
+        .gallery img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+        
+        .testimonials {
+            background-color: var(--color-surface);
+            padding: var(--section-padding-y) var(--section-padding-x);
+            border-radius: var(--radius-lg);
+        }
+        
+        .testimonial {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .testimonial img {
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+        
+        .testimonial p {
+            flex: 1;
+        }
+        
+        footer {
+            background-color: var(--color-surface);
+            padding: 16px var(--section-padding-x);
+            text-align: center;
+            color: var(--color-muted);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Desire Car Wash Experts</h1>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Book Now</a>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content scroll-reveal">
+            <h1>Desire car wash experts</h1>
+            <h2>Spotless & Swift</h2>
+            <p>Kampala's trusted choice for quick, clean cars.</p>
+            <button class="cta-button">Book Now</button>
+        </div>
+    </section>
+    
+    <section id="services" class="services scroll-reveal">
+        <h2>Our Services</h2>
+        <p>Tailored solutions for every vehicle.</p>
+        <div class="services">
+            <div class="service-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEbbht2zFjst7lDxDnujidytGhA7eKJi2ajXzSqnZ2S8aK_dPbsdNTF6262AwgYdaIPETn_dvxobfM95Z-t4Fb7GmXJjOR4WcuXVLe5v9PS-lUgEZKvGwvvH_T1vW3wMO3SfYW_4Q=w1920-h1080-k-no" alt="Full Car Wash" loading="lazy">
+                <h3>Full Car Wash</h3>
+                <p>Comprehensive wash for all vehicles</p>
+                <p>From $30</p>
+            </div>
+            <div class="service-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEpe_tFsxjOFFzsyf8GEKpzWWndp7POtuI4i2TDqOulDIXBilVMZ-a4ZSrGWoiys9IG197CTDiPK-pso20Dz8axIRdZiKKpXRXRC6yVZR5q604Fv_mpYVwjLryGuLKtRFdg9JuX=w1920-h1080-k-no" alt="Interior Detailing" loading="lazy">
+                <h3>Interior Detailing</h3>
+                <p>Deep clean for your car's interior</p>
+                <p>From $50</p>
+            </div>
+            <div class="service-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHmaF6VVn7PYCwAFfxSfVYbSoTv51C_zes1R2flM6pzJXhUFkWt3PiWvDT9nyGLznUKiODQzQKFRiRY2IGafiK1BOcxmrkuNT8Uo6VczT0jJG2csl2GjfgpwkF_0vHvEAzl3-YM6w=w1920-h1080-k-no" alt="Engine Cleaning" loading="lazy">
+                <h3>Engine Cleaning</h3>
+                <p>Expert engine cleaning service</p>
+                <p>From $40</p>
+            </div>
+            <div class="service-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH3vGqqmFvjxx-pf6RaJ2QEBjaHDm_78NQ-yPiAQurX2Hn5hFKHnjbBYMgFMR8N2YIN0Shl5PvhaJP-wQeiTQNkonwt_PaAAaYFuXcf8T_eFRFxAFF1FVlTnjcdDg7ewpNoDk4S3Q=w1920-h1080-k-no" alt="Tyre and Rim Shine" loading="lazy">
+                <h3>Tyre and Rim Shine</h3>
+                <p>Make your tyres gleam</p>
+                <p>$25</p>
+            </div>
+            <div class="service-item">
+                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&h=800&fit=crop&q=80&auto=format" alt="Express Wash" loading="lazy">
+                <h3>Express Wash</h3>
+                <p>Quick wash in under 30 minutes</p>
+                <p>$15</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="gallery scroll-reveal">
+        <h2>Before & After Showcase</h2>
+        <div>
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEbbht2zFjst7lDxDnujidytGhA7eKJi2ajXzSqnZ2S8aK_dPbsdNTF6262AwgYdaIPETn_dvxobfM95Z-t4Fb7GmXJjOR4WcuXVLe5v9PS-lUgEZKvGwvvH_T1vW3wMO3SfYW_4Q=w1920-h1080-k-no" alt="Before & After" loading="lazy">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEbbht2zFjst7lDxDnujidytGhA7eKJi2ajXzSqnZ2S8aK_dPbsdNTF6262AwgYdaIPETn_dvxobfM95Z-t4Fb7GmXJjOR4WcuXVLe5v9PS-lUgEZKvGwvvH_T1vW3wMO3SfYW_4Q=w1920-h1080-k-no" alt="Before & After" loading="lazy">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE5WM8TWOwoXxgtd_ZFf_Y9gT0-yXr3SPvXHRDB_l3JRIuEhWuURPxK-8USP4wK2nERdLdEXqsyga-7hPzS82H78vbw_BOGXD8AVEEvdiwtLYzNyvvW9q69a7Zz6pvc4ytHw7hw=w1920-h1080-k-no" alt="Before & After" loading="lazy">
+        </div>
+    </section>
+    
+    <section id="testimonials" class="testimonials scroll-reveal">
+        <h2>Hear from our satisfied clients.</h2>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&q=80&auto=format" alt="James Kato" loading="lazy">
+            <p>"Desire car wash experts really delivered on their promise. My car looked brand new in no time!"</p>
+            <h3>James Kato</h3>
+            <p>Kampala · Google Review</p>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&q=80&auto=format" alt="Sarah Nansubuga" loading="lazy">
+            <p>"The team at Desire car wash experts is efficient and professional. Highly recommend their services."</p>
+            <h3>Sarah Nansubuga</h3>
+            <p>Kampala · Google Review</p>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80&auto=format" alt="Michael Okello" loading="lazy">
+            <p>"I was impressed by their attention to detail. Desire car wash experts truly care about their work."</p>
+            <h3>Michael Okello</h3>
+            <p>Kampala · Google Review</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>Desire Car Wash Experts © 2026</p>
+        <p>Address: Road, Kampala, Uganda | Phone: +256 39 2178296</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    entry.target.classList.toggle('is-visible', entry.isIntersecting);
+                });
+            });
+            
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

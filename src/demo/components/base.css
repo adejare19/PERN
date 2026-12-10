@@ -1,0 +1,400 @@
+/* ═══════════════════════════════════════════════════════════════
+   PERN DESIGN TOKEN SYSTEM
+   Base tokens define the design language.
+   Vibe classes override subsets to reshape the entire page feel.
+   Components use only var() — never hardcoded values.
+═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base tokens ─────────────────────────────────────────────── */
+:root {
+  /* Colors — set by style mode (premium/modern/casual) */
+  --gold:    #C9A84C;
+  --dark:    #0C0B09;
+  --surface: #181510;
+  --text:    #F6F0E6;
+  --muted:   #8C7D68;
+  --accent:  #C9A84C;
+  --overlay: rgba(0,0,0,0.62);
+
+  /* Typography */
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'DM Sans', system-ui, sans-serif;
+  --heading-weight: 300;
+  --heading-tracking: -0.5px;
+  --body-weight: 300;
+
+  /* Layout */
+  --radius:          2px;
+  --radius-card:     2px;
+  --radius-btn:      2px;
+  --gap:             2px;
+  --section-padding: 100px 48px;
+  --container:       1200px;
+  --card-aspect:     3/4;
+
+  /* Spacing scale */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  48px;
+  --space-xl:  80px;
+
+  /* Borders */
+  --border-subtle: 1px solid rgba(255,255,255,0.06);
+  --border-accent: 1px solid var(--gold);
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-btn:  0 2px 8px rgba(0,0,0,0.4);
+
+  /* Transitions */
+  --transition: 0.2s ease;
+  --transition-slow: 0.6s ease;
+}
+
+/* ── Vibe: Editorial ─────────────────────────────────────────── */
+/* Magazine-feel. Generous whitespace. Serif dominates. Restrained. */
+body.vibe-editorial {
+  --radius:          0px;
+  --radius-card:     0px;
+  --radius-btn:      0px;
+  --gap:             32px;
+  --section-padding: 120px 64px;
+  --heading-weight:  300;
+  --heading-tracking: -1px;
+  --card-aspect:     4/5;
+}
+
+/* ── Vibe: Street ────────────────────────────────────────────── */
+/* High energy. Tight. Bold. Zero decoration. Pure signal. */
+body.vibe-street {
+  --radius:          0px;
+  --radius-card:     0px;
+  --radius-btn:      0px;
+  --gap:             2px;
+  --section-padding: 72px 32px;
+  --heading-weight:  800;
+  --heading-tracking: -2px;
+  --card-aspect:     1/1;
+}
+
+/* ── Vibe: Minimal ───────────────────────────────────────────── */
+/* Almost nothing. Whitespace is the design. Ultra-clean. Fast. */
+body.vibe-minimal {
+  --radius:          4px;
+  --radius-card:     4px;
+  --radius-btn:      4px;
+  --gap:             1px;
+  --section-padding: 80px 48px;
+  --heading-weight:  400;
+  --heading-tracking: 0px;
+  --card-aspect:     16/9;
+}
+
+/* ── Vibe: Warm ──────────────────────────────────────────────── */
+/* Neighbourhood feel. Rounded. Inviting. Community-first. */
+body.vibe-warm {
+  --radius:          12px;
+  --radius-card:     16px;
+  --radius-btn:      24px;
+  --gap:             16px;
+  --section-padding: 88px 40px;
+  --heading-weight:  600;
+  --heading-tracking: -0.5px;
+  --card-aspect:     3/4;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SHARED BASE STYLES
+   Used by all components. Never override these in components —
+   only via vibe tokens or style-mode color vars.
+═══════════════════════════════════════════════════════════════ */
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:   var(--dark);
+  color:        var(--text);
+  font-family:  var(--ff-body);
+  font-weight:  var(--body-weight);
+  line-height:  1.6;
+  overflow-x:   hidden;
+}
+
+/* Typography scale */
+.display {
+  font-family:    var(--ff-display);
+  font-weight:    var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height:    1.05;
+}
+
+.eyebrow {
+  font-size:      11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color:          var(--gold);
+  margin-bottom:  var(--space-sm);
+}
+
+.section-title {
+  font-family:    var(--ff-display);
+  font-size:      clamp(36px, 5vw, 60px);
+  font-weight:    var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height:    1.1;
+  color:          var(--text);
+  margin-bottom:  var(--space-sm);
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.section-sub {
+  color:     var(--muted);
+  font-size: 15px;
+  max-width: 540px;
+}
+
+.section-header { margin-bottom: var(--space-xl); }
+
+/* Buttons */
+.btn-primary {
+  display:         inline-block;
+  background:      var(--gold);
+  color:           var(--dark);
+  padding:         14px 36px;
+  border-radius:   var(--radius-btn);
+  font-size:       13px;
+  font-weight:     500;
+  letter-spacing:  1.5px;
+  text-transform:  uppercase;
+  text-decoration: none;
+  border:          none;
+  cursor:          pointer;
+  transition:      opacity var(--transition), transform var(--transition);
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.btn-ghost {
+  display:         inline-block;
+  border:          1px solid rgba(255,255,255,0.4);
+  color:           #fff;
+  padding:         14px 36px;
+  border-radius:   var(--radius-btn);
+  font-size:       13px;
+  letter-spacing:  1.5px;
+  text-transform:  uppercase;
+  text-decoration: none;
+  transition:      border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+/* Container */
+.container {
+  max-width: var(--container);
+  margin:    0 auto;
+}
+
+/* Shared section padding */
+.section { padding: var(--section-padding); }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroZoom {
+  to { transform: scale(1); }
+}
+@keyframes scrollLine {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* NAV — shared across all layouts */
+nav {
+  position:   fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display:    flex; align-items: center; justify-content: space-between;
+  padding:    20px 48px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+  transition: background 0.3s;
+}
+nav.scrolled {
+  background:   var(--dark);
+  border-bottom: var(--border-subtle);
+}
+.nav-logo {
+  font-family:    var(--ff-display);
+  font-size:      22px;
+  font-weight:    600;
+  letter-spacing: 0.5px;
+  color:          var(--text);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color:          rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size:      13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition:     color var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background:    var(--gold) !important;
+  color:         var(--dark) !important;
+  padding:       10px 24px;
+  border-radius: var(--radius-btn);
+  font-weight:   500 !important;
+}
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 1px; background: var(--text); display: block; }
+
+/* FOOTER — shared */
+footer {
+  background:    #000;
+  border-top:    var(--border-subtle);
+  padding:       48px;
+  display:       flex;
+  justify-content: space-between;
+  align-items:   center;
+}
+.footer-logo {
+  font-family:    var(--ff-display);
+  font-size:      20px;
+  color:          var(--text);
+  text-decoration: none;
+}
+.footer-copy  { font-size: 12px; color: var(--muted); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-size:      12px;
+  color:          var(--muted);
+  text-decoration: none;
+  transition:     color var(--transition);
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* STATS BAR — shared */
+.stats-bar {
+  background:    var(--surface);
+  border-top:    var(--border-subtle);
+  border-bottom: var(--border-subtle);
+  display:       grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding:      28px 24px;
+  text-align:   center;
+  border-right: var(--border-subtle);
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family:  var(--ff-display);
+  font-size:    36px;
+  font-weight:  300;
+  color:        var(--gold);
+  line-height:  1;
+}
+.stat-label {
+  font-size:      11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color:          var(--muted);
+  margin-top:     6px;
+}
+
+/* CONTACT FORM — shared */
+.contact { background: var(--dark); }
+.contact-inner {
+  max-width: var(--container); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl); align-items: start;
+}
+.contact-detail { display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); align-items: flex-start; }
+.contact-icon   { color: var(--gold); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.contact-label  { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.contact-value  { font-size: 15px; color: var(--text); margin-top: 2px; }
+.contact-form   { display: flex; flex-direction: column; gap: var(--space-sm); }
+.form-row       { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+.form-group     { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background:    var(--surface);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding:       12px 16px;
+  color:         var(--text);
+  font-family:   var(--ff-body);
+  font-size:     14px;
+  outline:       none;
+  transition:    border-color var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select option { background: var(--surface); }
+.form-submit {
+  background:     var(--gold);
+  color:          var(--dark);
+  border:         none;
+  padding:        14px 36px;
+  border-radius:  var(--radius-btn);
+  font-family:    var(--ff-body);
+  font-size:      13px;
+  font-weight:    500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor:         pointer;
+  transition:     opacity var(--transition);
+  align-self:     flex-start;
+}
+.form-submit:hover { opacity: 0.9; }
+
+/* TESTIMONIALS — shared */
+.testimonials { background: var(--surface); text-align: center; }
+.testimonials-inner { max-width: 900px; margin: 0 auto; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md); margin-top: var(--space-xl);
+}
+.testimonial-card {
+  background:    var(--dark);
+  border:        var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding:       32px 28px;
+  text-align:    left; position: relative;
+}
+.testimonial-card::before {
+  content:     '"';
+  font-family: var(--ff-display); font-size: 80px; line-height: 0.8;
+  color:       var(--gold); opacity: 0.3;
+  position:    absolute; top: 20px; left: 24px;
+}
+.testimonial-text   { font-size: 14px; color: var(--muted); line-height: 1.7; margin-top: 24px; }
+.testimonial-author { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: var(--border-accent); }
+.testimonial-name   { font-size: 13px; font-weight: 500; color: var(--text); }
+.testimonial-meta   { font-size: 11px; color: var(--muted); }
+.stars              { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin-bottom: 4px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section { padding: 72px 24px !important; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-bottom: var(--border-subtle); }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}

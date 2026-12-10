@@ -1,0 +1,68 @@
+<!-- HERO: CENTERED BOLD — full bleed background, centered CTA. Street/modern. -->
+<section class="hero hero-bold" id="home">
+  <div class="hero-bold-bg" style="background-image: url('{{HERO_IMAGE}}')"></div>
+  <div class="hero-bold-overlay"></div>
+  <div class="hero-bold-content reveal">
+    <p class="eyebrow">{{LOCATION}} · Est. {{ESTABLISHED}}</p>
+    <h1 class="hero-bold-headline">{{HERO_HEADLINE_LINE1}}<br><em>{{HERO_HEADLINE_LINE2}}</em></h1>
+    <p class="hero-bold-sub">{{HERO_SUBTEXT}}</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See The Menu</a>
+      <a href="#contact" class="btn-ghost">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-bold-scroll">Scroll</div>
+</section>
+
+<style>
+.hero-bold {
+  position: relative; height: 100vh; min-height: 640px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+}
+.hero-bold-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transform: scale(1.06);
+  animation: boldZoom 9s ease-out forwards;
+}
+@keyframes boldZoom { to { transform: scale(1); } }
+.hero-bold-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.85) 100%);
+}
+.hero-bold-content {
+  position: relative; z-index: 2;
+  max-width: 820px; padding: 0 var(--space-5);
+}
+.hero-bold-headline {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 10vw, 120px);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+  color: #fff; margin-bottom: var(--space-5);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+.hero-bold-headline em { font-style: normal; color: var(--color-accent); display: block; }
+.hero-bold-sub {
+  font-size: var(--text-md); color: rgba(255,255,255,0.75);
+  max-width: 480px; margin: 0 auto var(--space-7);
+}
+.hero-bold-scroll {
+  position: absolute; bottom: var(--space-7); left: 50%; transform: translateX(-50%);
+  font-size: var(--text-xs); letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.hero-bold-scroll::after {
+  content: ''; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  animation: scrollPulse 1.5s 1s infinite;
+}
+@keyframes scrollPulse {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+}
+</style>

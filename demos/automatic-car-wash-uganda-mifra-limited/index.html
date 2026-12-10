@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Automatic Car Wash - Uganda (Mifra Limited) in Kampala offers top-tier auto services.">
+    <title>Automatic Car Wash - Uganda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0C0B09;
+            --color-surface: #181510;
+            --color-border: rgba(255,255,255,0.07);
+            --color-text: #F6F0E6;
+            --color-muted: #8C7D68;
+            --color-accent: #C9A84C;
+            --font-display: 'Merriweather', Georgia, serif;
+            --font-body: 'Source Sans 3', system-ui, sans-serif;
+            --heading-weight: 700;
+            --body-weight: 400;
+            --line-height-heading: 1.05;
+            --line-height-body: 1.7;
+            --eyebrow-tracking: 2px;
+            --radius-sm: 0px;
+            --radius-md: 0px;
+            --radius-lg: 2px;
+            --section-padding-y: 56px;
+            --section-padding-x: 32px;
+            --gap-density: 32px;
+        }
+        
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: var(--line-height-body);
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--color-surface);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: var(--heading-weight);
+            margin: 0;
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: var(--gap-density);
+        }
+        
+        nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: var(--body-weight);
+        }
+        
+        .hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--section-padding-y) var(--section-padding-x);
+            background: var(--color-surface);
+        }
+        
+        .hero-text {
+            max-width: 600px;
+        }
+        
+        .hero h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: var(--heading-weight);
+            line-height: var(--line-height-heading);
+            color: var(--color-accent);
+            margin: 0;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-top: 16px;
+            color: var(--color-muted);
+        }
+        
+        .hero-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--color-accent);
+            color: var(--color-bg);
+            text-decoration: none;
+            font-weight: var(--heading-weight);
+            border-radius: var(--radius-lg);
+            margin-top: 24px;
+        }
+        
+        .hero img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+        }
+        
+        section {
+            padding: var(--section-padding-y) var(--section-padding-x);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--gap-density);
+            text-align: center;
+        }
+        
+        .feature {
+            background-color: var(--color-surface);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+        }
+        
+        .feature h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: var(--heading-weight);
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+        
+        .feature p {
+            color: var(--color-muted);
+        }
+        
+        .services {
+            background-color: var(--color-surface);
+            padding: var(--section-padding-y) var(--section-padding-x);
+            border-radius: var(--radius-lg);
+        }
+        
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--gap-density);
+        }
+        
+        .service-item {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        
+        .service-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: var(--heading-weight);
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+        
+        .service-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+        
+        .service-item p {
+            margin: 12px 0;
+            color: var(--color-muted);
+        }
+        
+        .about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .about img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            margin-bottom: 32px;
+        }
+        
+        .about-content h2 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: var(--heading-weight);
+            margin-bottom: 16px;
+            color: var(--color-accent);
+        }
+        
+        .about-content p {
+            color: var(--color-muted);
+            max-width: 700px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--gap-density);
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+        
+        .testimonials {
+            background-color: var(--color-surface);
+            padding: var(--section-padding-y) var(--section-padding-x);
+            border-radius: var(--radius-lg);
+        }
+        
+        .testimonial {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .testimonial img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .testimonial-content {
+            max-width: 600px;
+        }
+        
+        .testimonial-content p {
+            margin: 0;
+            color: var(--color-muted);
+        }
+        
+        .testimonial-name {
+            font-weight: var(--heading-weight);
+            color: var(--color-accent);
+            margin-top: 8px;
+        }
+        
+        footer {
+            background-color: var(--color-surface);
+            padding: 16px 32px;
+            text-align: center;
+            color: var(--color-muted);
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Automatic Car Wash - Uganda</h1>
+        <nav>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Automatic Car Wash - Uganda (Mifra Limited)</h2>
+            <p>Spotless in Minutes</p>
+            <p>Transforming vehicles with precision and speed in Kampala.</p>
+            <a href="#contact" class="hero-button">Book Now</a>
+        </div>
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGq21wNPfOAvH-dZ-K0rPtQIChhe3XKVQzRNEDwIm8nfiZdj4raPYLzfVUgtapQ66WkJeDfakKAaithKa4p2rLQoeZ663thjm02QijgrOHXttaakCPBaj-Ve7njDlIplByHsG5IwA=w1920-h1080-k-no" alt="Car Wash Hero Image" loading="lazy">
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <h3>Same-Day Service</h3>
+            <p>Get your car spotless in under 30 minutes.</p>
+        </div>
+        <div class="feature">
+            <h3>Certified Technicians</h3>
+            <p>Trained experts ensuring top-notch service.</p>
+        </div>
+        <div class="feature">
+            <h3>High-Resolution Results</h3>
+            <p>See the difference with our before/after gallery.</p>
+        </div>
+        <div class="feature">
+            <h3>Transparent Pricing</h3>
+            <p>Clear costs with no hidden fees.</p>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <p>Choose from our comprehensive auto care options.</p>
+        <div class="service-list">
+            <div class="service-item">
+                <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEBaV5WeMAQVsiON0RO094gC2tC_85rT5FD9ivhuWykBj_n1z0ECZLllplFG7MbJsk164hypXebXs6JhI98lv-8jcEPzUo_jYGEyXJcq1-yC9Gjht99VwB2raON8mAM8PR9cNM=w1920-h1080-k-no" alt="Full Car Wash" loading="lazy">
+                <h4>Full Car Wash</h4>
+                <p>Complete exterior and interior cleaning.</p>
+                <p><strong>From 50,000 UGX</strong></p>
+            </div>
+            <div class="service-item">
+                <img src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=wKWvKuPkmb2e967YCm-Awg&cb_client=lu.gallery.gps&w=1920&h=1272&yaw=13.2347145&pitch=0&thumbfov=100" alt="Detailing Service" loading="lazy">
+                <h4>Detailing Service</h4>
+                <p>Deep clean and polish for a pristine finish.</p>
+                <p><strong>Get Quote</strong></p>
+            </div>
+            <div class="service-item">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=800&fit=crop&q=80&auto=format" alt="Engine Cleaning" loading="lazy">
+                <h4>Engine Cleaning</h4>
+                <p>Remove grime and improve performance.</p>
+                <p><strong>From 40,000 UGX</strong></p>
+            </div>
+            <div class="service-item">
+                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&h=800&fit=crop&q=80&auto=format" alt="Tyre & Wheel Care" loading="lazy">
+                <h4>Tyre & Wheel Care</h4>
+                <p>Restore tyre and wheel shine.</p>
+                <p><strong>From 20,000 UGX</strong></p>
+            </div>
+            <div class="service-item">
+                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&h=800&fit=crop&q=80&auto=format" alt="Quick Polish" loading="lazy">
+                <h4>Quick Polish</h4>
+                <p>Enhance paintwork in no time.</p>
+                <p><strong>From 30,000 UGX</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEBaV5WeMAQVsiON0RO094gC2tC_85rT5FD9ivhuWykBj_n1z0ECZLllplFG7MbJsk164hypXebXs6JhI98lv-8jcEPzUo_jYGEyXJcq1-yC9Gjht99VwB2raON8mAM8PR9cNM=w1920-h1080-k-no" alt="About Us Image" loading="lazy">
+        <div class="about-content">
+            <h2>Why Kampala Chooses Us for Auto Care</h2>
+            <p>Located in the heart of Kampala, Automatic Car Wash - Uganda (Mifra Limited) started to provide a trusted solution for busy car owners. Our journey began with a simple vision: to deliver unmatched quality with every wash.</p>
+            <p>We focus on precision and reliability, ensuring every vehicle leaves our premises looking like new. Our commitment to quality and customer satisfaction sets us apart in Kampala's bustling auto service industry.</p>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Our Work in Action</h2>
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEBaV5WeMAQVsiON0RO094gC2tC_85rT5FD9ivhuWykBj_n1z0ECZLllplFG7MbJsk164hypXebXs6JhI98lv-8jcEPzUo_jYGEyXJcq1-yC9Gjht99VwB2raON8mAM8PR9cNM=w1920-h1080-k-no" alt="Gallery Image 1" loading="lazy">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEBaV5WeMAQVsiON0RO094gC2tC_85rT5FD9ivhuWykBj_n1z0ECZLllplFG7MbJsk164hypXebXs6JhI98lv-8jcEPzUo_jYGEyXJcq1-yC9Gjht99VwB2raON8mAM8PR9cNM=w1920-h1080-k-no" alt="Gallery Image 2" loading="lazy">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGq21wNPfOAvH-dZ-K0rPtQIChhe3XKVQzRNEDwIm8nfiZdj4raPYLzfVUgtapQ66WkJeDfakKAaithKa4p2rLQoeZ663thjm02QijgrOHXttaakCPBaj-Ve7njDlIplByHsG5IwA=w1920-h1080-k-no" alt="Gallery Image 3" loading="lazy">
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <h2>Testimonials</h2>
+        <p>See what our clients say about us.</p>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80&auto=format" alt="Client 1" loading="lazy">
+            <div class="testimonial-content">
+                <p>"Automatic Car Wash - Uganda (Mifra Limited) transformed my car! It looks brand new, and the service was quick."</p>
+                <span class="testimonial-name">James Kato</span>
+                <p>Kampala · Google Review</p>
+            </div>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&q=80&auto=format" alt="Client 2" loading="lazy">
+            <div class="testimonial-content">
+                <p>"Impressed by the professionalism and efficiency. Highly recommend their detailing service."</p>
+                <span class="testimonial-name">Sarah Nakato</span>
+                <p>Kampala · Google Review</p>
+            </div>
+        </div>
+        <div class="testimonial">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80&auto=format" alt="Client 3" loading="lazy">
+            <div class="testimonial-content">
+                <p>"A reliable place for car care in Kampala. My car shines every time!"</p>
+                <span class="testimonial-name">John Lule</span>
+                <p>Kampala · Google Review</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Address: Gayaza -Kampala Rd, Kampala, Uganda</p>
+        <p>Phone: +256 700 157157</p>
+        <p>Hours: Mon-Sat: 8am - 6pm, Sun: 10am - 4pm</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Automatic Car Wash - Uganda (Mifra Limited). All rights reserved.</p>
+        <p>Gayaza -Kampala Rd, Kampala, Uganda | +256 700 157157</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.classList.remove('hidden');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

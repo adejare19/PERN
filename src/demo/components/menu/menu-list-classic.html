@@ -1,0 +1,90 @@
+<!-- MENU: LIST CLASSIC — text-focused, fast loading, no heavy images. Minimal/performance. -->
+<section class="section menu-list-section" id="menu">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">What We Serve</p>
+      <h2 class="section-headline">{{MENU_HEADLINE}}</h2>
+      <p class="section-sub">{{MENU_SUBTEXT}}</p>
+    </div>
+    <div class="menu-list">
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="{{DISH1_IMAGE}}" alt="{{DISH1_NAME}}" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">{{DISH1_TAG}}</span>
+          <div class="menu-list-name">{{DISH1_NAME}}</div>
+          <div class="menu-list-desc">{{DISH1_DESC}}</div>
+        </div>
+        <div class="menu-list-price">{{DISH1_PRICE}}</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="{{DISH2_IMAGE}}" alt="{{DISH2_NAME}}" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">{{DISH2_TAG}}</span>
+          <div class="menu-list-name">{{DISH2_NAME}}</div>
+          <div class="menu-list-desc">{{DISH2_DESC}}</div>
+        </div>
+        <div class="menu-list-price">{{DISH2_PRICE}}</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="{{DISH3_IMAGE}}" alt="{{DISH3_NAME}}" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">{{DISH3_TAG}}</span>
+          <div class="menu-list-name">{{DISH3_NAME}}</div>
+          <div class="menu-list-desc">{{DISH3_DESC}}</div>
+        </div>
+        <div class="menu-list-price">{{DISH3_PRICE}}</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="{{DISH4_IMAGE}}" alt="{{DISH4_NAME}}" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">{{DISH4_TAG}}</span>
+          <div class="menu-list-name">{{DISH4_NAME}}</div>
+          <div class="menu-list-desc">{{DISH4_DESC}}</div>
+        </div>
+        <div class="menu-list-price">{{DISH4_PRICE}}</div>
+      </div>
+      <div class="menu-list-item reveal">
+        <div class="menu-list-image"><img src="{{DISH5_IMAGE}}" alt="{{DISH5_NAME}}" loading="lazy"/></div>
+        <div class="menu-list-body">
+          <span class="menu-list-tag">{{DISH5_TAG}}</span>
+          <div class="menu-list-name">{{DISH5_NAME}}</div>
+          <div class="menu-list-desc">{{DISH5_DESC}}</div>
+        </div>
+        <div class="menu-list-price">{{DISH5_PRICE}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu-list-section { background: var(--color-surface); }
+.menu-list { display: flex; flex-direction: column; }
+.menu-list-item {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  gap: var(--space-5); align-items: center;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.menu-list-item:last-child { border-bottom: none; }
+.menu-list-image { width: 100px; height: 80px; overflow: hidden; border-radius: var(--radius-sm); flex-shrink: 0; }
+.menu-list-image img { width: 100%; height: 100%; object-fit: cover; }
+.menu-list-tag {
+  font-size: var(--text-xs); letter-spacing: 2px;
+  text-transform: uppercase; color: var(--color-accent);
+  display: block; margin-bottom: var(--space-1);
+}
+.menu-list-name {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: var(--heading-weight); color: var(--color-text); line-height: 1.2;
+}
+.menu-list-desc { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-1); }
+.menu-list-price {
+  font-family: var(--font-display); font-size: var(--text-lg);
+  color: var(--color-accent); font-weight: var(--heading-weight);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .menu-list-item { grid-template-columns: 80px 1fr; }
+  .menu-list-price { grid-column: 2; }
+}
+</style>

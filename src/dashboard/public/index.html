@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PERN — Opportunity Engine</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-mark">P</span>
+        <span class="logo-text">PERN</span>
+        <span class="logo-badge">LIVE</span>
+      </div>
+
+      <div class="sidebar-section-label">Engine</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="opportunities">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Opportunities
+          <span class="nav-badge" id="nav-high-count" style="display:none"></span>
+        </a>
+        <a href="#" class="nav-item" data-view="analytics">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </a>
+        <a href="#" class="nav-item" data-view="pipeline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Pipeline
+        </a>
+        <a href="#" class="nav-item" data-view="demos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3 9 21 9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          Demos
+        </a>
+        <a href="#" class="nav-item" data-view="outreach">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Outreach
+          <span class="nav-badge" id="nav-outreach-count" style="display:none"></span>
+        </a>
+        <a href="#" class="nav-item" data-view="runner">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Run Pipeline
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="agent-status-pill">
+          <div class="agent-dot"></div>
+          <div class="agent-text">
+            <strong>Agents Online</strong>
+            <span>Discovery · Audit · Gen</span>
+          </div>
+        </div>
+        <div class="sidebar-cmd">node run.js demo all</div>
+        <div class="theme-row">
+          <span class="theme-label" id="theme-label">Dark mode</span>
+          <div class="toggle-track" id="theme-toggle" title="Toggle theme"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title" id="view-title">Opportunities</div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-subtitle" id="view-subtitle">All leads</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-filters" id="topbar-filters">
+            <button class="filter-btn active" data-tier="all">All</button>
+            <button class="filter-btn" data-tier="high">🔥 High</button>
+            <button class="filter-btn" data-tier="medium">⚡ Medium</button>
+            <button class="filter-btn" data-tier="low">· Low</button>
+          </div>
+          <button class="topbar-btn" id="refresh-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- STAT ROW -->
+      <div class="stat-row" id="stat-row">
+        <div class="stat-card" id="sc-leads">
+          <div class="stat-card-top">
+            <span class="stat-key">Leads Found</span>
+            <div class="stat-icon" style="background:rgba(255,255,255,0.05)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-leads">—</div>
+          <div class="stat-trend neutral" id="s-leads-trend">Total discovered</div>
+        </div>
+        <div class="stat-card" id="sc-audited">
+          <div class="stat-card-top">
+            <span class="stat-key">Audited</span>
+            <div class="stat-icon" style="background:rgba(255,255,255,0.05)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-audited">—</div>
+          <div class="stat-trend neutral" id="s-audited-trend">Websites scanned</div>
+        </div>
+        <div class="stat-card accent-red" id="sc-high">
+          <div class="stat-card-top">
+            <span class="stat-key">High Tier</span>
+            <div class="stat-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-high">—</div>
+          <div class="stat-trend neutral" id="s-high-trend">Priority leads</div>
+        </div>
+        <div class="stat-card accent-amber" id="sc-demos">
+          <div class="stat-card-top">
+            <span class="stat-key">Demos Built</span>
+            <div class="stat-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="3 9 21 9"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-demos">—</div>
+          <div class="stat-trend neutral" id="s-demos-trend">Ready to send</div>
+        </div>
+        <div class="stat-card accent-blue" id="sc-outreach">
+          <div class="stat-card-top">
+            <span class="stat-key">Outreach Sent</span>
+            <div class="stat-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-outreach">—</div>
+          <div class="stat-trend neutral" id="s-outreach-trend">Messages sent</div>
+        </div>
+        <div class="stat-card accent-green" id="sc-replies">
+          <div class="stat-card-top">
+            <span class="stat-key">Replies</span>
+            <div class="stat-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+          </div>
+          <div class="stat-val" id="s-replies">—</div>
+          <div class="stat-trend neutral" id="s-replies-trend" id="s-reply-rate">Responses</div>
+        </div>
+      </div>
+
+      <!-- VIEWS -->
+      <div class="view active" id="view-opportunities">
+        <div class="leads-grid" id="leads-grid">
+          <!-- skeleton cards injected by JS -->
+        </div>
+      </div>
+
+      <div class="view" id="view-analytics">
+        <div class="analytics-grid">
+          <div class="analytics-card wide">
+            <div class="ac-title">Score Distribution</div>
+            <div id="chart-score"></div>
+          </div>
+          <div class="analytics-card">
+            <div class="ac-title">Conversion Funnel</div>
+            <div id="funnel"></div>
+          </div>
+          <div class="analytics-card">
+            <div class="ac-title">Top Issues Found</div>
+            <div id="issue-list"></div>
+          </div>
+          <div class="analytics-card wide">
+            <div class="ac-title">Reply Rate Over Time</div>
+            <div id="sparkline"><div class="empty-state">Send outreach to see trends</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-pipeline">
+        <div class="pipeline-header">
+          <div class="pipeline-col-head">Not Contacted <span class="pipeline-col-count" id="pc-0">0</span></div>
+          <div class="pipeline-col-head">Contacted     <span class="pipeline-col-count" id="pc-1">0</span></div>
+          <div class="pipeline-col-head">Replied       <span class="pipeline-col-count" id="pc-2">0</span></div>
+          <div class="pipeline-col-head">Closed        <span class="pipeline-col-count" id="pc-3">0</span></div>
+        </div>
+        <div class="pipeline-board" id="pipeline-board"></div>
+      </div>
+
+      <div class="view" id="view-demos">
+        <div class="demos-grid" id="demos-grid"></div>
+      </div>
+
+      <div class="view" id="view-outreach">
+        <div class="outreach-container" id="outreach-container"></div>
+      </div>
+
+      <div class="view" id="view-runner">
+        <div class="runner-layout">
+
+          <!-- Step buttons -->
+          <div class="runner-steps" id="runner-steps">
+            <div class="runner-header">
+              <div class="runner-title">Pipeline Control</div>
+              <button class="btn-manual" id="btn-manual-input">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Lead Manually
+              </button>
+            </div>
+
+            <div class="step-list" id="step-list">
+              <!-- injected by JS -->
+            </div>
+          </div>
+
+          <!-- Live log console -->
+          <div class="runner-console">
+            <div class="console-header">
+              <span class="console-title">Live Output</span>
+              <button class="console-clear" id="console-clear">Clear</button>
+            </div>
+            <div class="console-body" id="console-body">
+              <div class="console-line muted">Waiting for pipeline step...</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Manual input modal -->
+      <div class="manual-modal-backdrop" id="manual-modal-backdrop">
+        <div class="manual-modal" id="manual-modal">
+          <div class="manual-modal-header">
+            <div class="manual-modal-title">Add Lead Manually</div>
+            <button class="modal-close" id="manual-modal-close">✕</button>
+          </div>
+          <div class="manual-modal-body">
+            <p class="manual-modal-desc">
+              Paste a Google Maps URL for any business. PERN will fetch their data and add them directly to your pipeline.
+            </p>
+            <div class="manual-input-examples">
+              <div class="example-label">Accepted formats:</div>
+              <code>https://maps.google.com/?cid=...</code>
+              <code>https://www.google.com/maps/place/...</code>
+              <code>https://maps.app.goo.gl/...</code>
+            </div>
+            <input
+              type="text"
+              class="manual-url-input"
+              id="manual-url-input"
+              placeholder="Paste Google Maps URL here..."
+              autocomplete="off"
+            />
+            <div class="manual-modal-actions">
+              <button class="manual-cancel" id="manual-cancel">Cancel</button>
+              <button class="manual-submit" id="manual-submit">Add to Pipeline</button>
+            </div>
+            <div class="manual-status" id="manual-status"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

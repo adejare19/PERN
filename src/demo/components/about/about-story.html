@@ -1,0 +1,71 @@
+<!-- ABOUT: STORY — image + multi-paragraph narrative. Warm/premium. -->
+<section class="section about-story" id="about">
+  <div class="about-story-grid">
+    <div class="about-story-image reveal">
+      <img src="{{ABOUT_IMAGE}}" alt="{{RESTAURANT_NAME}}"/>
+      <div class="about-story-image-border"></div>
+    </div>
+    <div class="about-story-body reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2 class="section-headline">{{ABOUT_HEADLINE}}</h2>
+      <p class="about-story-p">{{ABOUT_PARAGRAPH_1}}</p>
+      <p class="about-story-p">{{ABOUT_PARAGRAPH_2}}</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">{{FEATURE1_TITLE}}</div>
+            <div class="about-feature-desc">{{FEATURE1_DESC}}</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">{{FEATURE2_TITLE}}</div>
+            <div class="about-feature-desc">{{FEATURE2_DESC}}</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">{{FEATURE3_TITLE}}</div>
+            <div class="about-feature-desc">{{FEATURE3_DESC}}</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">✦</div>
+          <div>
+            <div class="about-feature-title">{{FEATURE4_TITLE}}</div>
+            <div class="about-feature-desc">{{FEATURE4_DESC}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-story { background: var(--color-bg); }
+.about-story-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-density); align-items: center;
+}
+.about-story-image { position: relative; }
+.about-story-image img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+.about-story-image-border {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 55%; aspect-ratio: 1;
+  border: 1px solid var(--color-accent); opacity: 0.5; z-index: -1;
+}
+.about-story-p { color: var(--color-muted); font-size: var(--text-base); line-height: 1.85; margin-bottom: var(--space-5); }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-7); }
+.about-feature { display: flex; gap: var(--space-3); align-items: flex-start; }
+.about-feature-icon { color: var(--color-accent); font-size: var(--text-md); flex-shrink: 0; }
+.about-feature-title { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); }
+.about-feature-desc { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-1); line-height: 1.5; }
+@media (max-width: 900px) {
+  .about-story-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .about-story-image-border { display: none; }
+}
+</style>

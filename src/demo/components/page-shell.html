@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{RESTAURANT_NAME}} — {{TAGLINE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="{{FONT_URL}}" rel="stylesheet"/>
+  <style>
+    {{BASE_CSS}}
+    {{STYLE_MODE_VARS}}
+  </style>
+</head>
+<body class="{{VIBE_CLASS}}">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">{{RESTAURANT_NAME}}</a>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact" class="nav-cta">Reserve</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  {{HERO_COMPONENT}}
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">{{STAT1_NUMBER}}</div>
+      <div class="stat-label">{{STAT1_LABEL}}</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">{{STAT2_NUMBER}}</div>
+      <div class="stat-label">{{STAT2_LABEL}}</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">{{STAT3_NUMBER}}</div>
+      <div class="stat-label">{{STAT3_LABEL}}</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">{{STAT4_NUMBER}}</div>
+      <div class="stat-label">{{STAT4_LABEL}}</div>
+    </div>
+  </div>
+
+  {{ABOUT_COMPONENT}}
+
+  {{MENU_COMPONENT}}
+
+  {{GALLERY_COMPONENT}}
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section">
+    <div class="testimonials-inner">
+      <div class="section-header">
+        <p class="eyebrow">Guest Reviews</p>
+        <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+        <p class="section-sub">{{TESTIMONIALS_SUBTEXT}}</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">{{REVIEW1_TEXT}}</p>
+          <div class="testimonial-author">
+            <img src="{{REVIEW1_AVATAR}}" alt="{{REVIEW1_NAME}}" class="testimonial-avatar"/>
+            <div>
+              <div class="testimonial-name">{{REVIEW1_NAME}}</div>
+              <div class="testimonial-meta">{{REVIEW1_META}}</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">{{REVIEW2_TEXT}}</p>
+          <div class="testimonial-author">
+            <img src="{{REVIEW2_AVATAR}}" alt="{{REVIEW2_NAME}}" class="testimonial-avatar"/>
+            <div>
+              <div class="testimonial-name">{{REVIEW2_NAME}}</div>
+              <div class="testimonial-meta">{{REVIEW2_META}}</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">{{REVIEW3_TEXT}}</p>
+          <div class="testimonial-author">
+            <img src="{{REVIEW3_AVATAR}}" alt="{{REVIEW3_NAME}}" class="testimonial-avatar"/>
+            <div>
+              <div class="testimonial-name">{{REVIEW3_NAME}}</div>
+              <div class="testimonial-meta">{{REVIEW3_META}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="contact-inner">
+      <div>
+        <p class="eyebrow">Find Us</p>
+        <h2 class="section-title">Visit <em>Us</em></h2>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">{{ADDRESS}}</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">{{PHONE}}</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">{{HOURS}}</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <p class="eyebrow">Make a Reservation</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+234 800 000 0000"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date"/>
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <select>
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3–4 Guests</option>
+              <option>5–8 Guests</option>
+              <option>9+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Dietary requirements, occasions, etc."></textarea>
+        </div>
+        <button class="form-submit">Reserve My Table</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">{{RESTAURANT_NAME}}</a>
+    <div class="footer-links">
+      <a href="#about">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© {{YEAR}} {{RESTAURANT_NAME}}. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+    function toggleNav() {
+      const links = document.querySelector('.nav-links');
+      const open = links.style.display === 'flex';
+      links.style.display = open ? 'none' : 'flex';
+      if (!open) {
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '64px';
+        links.style.right = '24px';
+        links.style.background = 'var(--dark)';
+        links.style.padding = '20px 32px';
+        links.style.border = '1px solid rgba(255,255,255,0.08)';
+        links.style.gap = '16px';
+        links.style.zIndex = '99';
+      }
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('section, .stat-item, .testimonial-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

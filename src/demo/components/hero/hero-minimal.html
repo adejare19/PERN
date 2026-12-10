@@ -1,0 +1,54 @@
+<!-- HERO: MINIMAL — performance-first. Light bg, clean type, no heavy images. -->
+<section class="hero hero-minimal" id="home">
+  <div class="hero-minimal-content reveal">
+    <p class="eyebrow">{{LOCATION}} · Est. {{ESTABLISHED}}</p>
+    <h1 class="hero-minimal-headline">{{HERO_HEADLINE_LINE1}}<br><em>{{HERO_HEADLINE_LINE2}}</em></h1>
+    <p class="hero-minimal-sub">{{HERO_SUBTEXT}}</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#contact" class="btn-ghost">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-minimal-image">
+    <img src="{{HERO_IMAGE}}" alt="{{RESTAURANT_NAME}}" loading="lazy"/>
+  </div>
+</section>
+
+<style>
+.hero-minimal {
+  min-height: 92vh; padding-top: 80px;
+  display: grid; grid-template-columns: 1.1fr 0.9fr;
+  background: var(--color-bg); align-items: center;
+  gap: 0;
+}
+.hero-minimal-content {
+  padding: var(--space-9) var(--space-7) var(--space-9) var(--section-padding-x);
+}
+.hero-minimal-headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+.hero-minimal-headline em { font-style: italic; color: var(--color-accent); }
+.hero-minimal-sub {
+  font-size: var(--text-base); color: var(--color-muted);
+  max-width: 400px; margin-bottom: var(--space-6);
+  line-height: var(--line-height-body);
+}
+.hero-minimal-image {
+  height: 100%; min-height: 500px; overflow: hidden;
+}
+.hero-minimal-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+/* Performance note: hero is lazy-loaded, image is right side only */
+@media (max-width: 900px) {
+  .hero-minimal { grid-template-columns: 1fr; }
+  .hero-minimal-image { height: 45vh; min-height: unset; }
+  .hero-minimal-content { padding: var(--space-9) var(--space-5) var(--space-6); }
+}
+</style>

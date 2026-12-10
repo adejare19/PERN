@@ -1,0 +1,35 @@
+<!-- GALLERY: STRIP — horizontal film-strip feel. Minimal/modern. -->
+<section class="section gallery-strip" id="gallery">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">The Experience</p>
+      <h2 class="section-headline">{{GALLERY_HEADLINE}}</h2>
+    </div>
+  </div>
+  <div class="strip-track reveal">
+    <div class="strip-item"><img src="{{GALLERY_IMAGE1}}" alt="Dining" loading="lazy"/></div>
+    <div class="strip-item"><img src="{{GALLERY_IMAGE2}}" alt="Cuisine" loading="lazy"/></div>
+    <div class="strip-item"><img src="{{GALLERY_IMAGE3}}" alt="Ambience" loading="lazy"/></div>
+    <div class="strip-item"><img src="{{ABOUT_IMAGE}}" alt="Kitchen" loading="lazy"/></div>
+  </div>
+</section>
+
+<style>
+.gallery-strip { background: var(--color-surface); overflow: hidden; }
+.strip-track {
+  display: flex; gap: 2px;
+  margin-top: var(--space-7);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0 var(--section-padding-x);
+}
+.strip-track::-webkit-scrollbar { display: none; }
+.strip-item { flex: 0 0 40vw; max-width: 560px; overflow: hidden; }
+.strip-item img { width: 100%; height: 320px; object-fit: cover; display: block; transition: transform 0.5s; }
+.strip-item:hover img { transform: scale(1.03); }
+@media (max-width: 600px) {
+  .strip-item { flex: 0 0 80vw; }
+  .strip-item img { height: 220px; }
+}
+</style>
