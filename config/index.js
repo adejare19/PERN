@@ -9,7 +9,7 @@ module.exports = {
   noWebsiteOnly: process.env.NO_WEBSITE_ONLY === 'true',
 
   // Firecrawl
-  firecrawlApiKey: process.env.FIRECRAWL_API_KEY || 'fc-d2d0b7e02a8e47aaae1c45f71d9097ab',
+  firecrawlApiKey: process.env.FIRECRAWL_API_KEY || '',
 
   //apify
   apifyApiKey: process.env.APIFY_API_KEY || 'your_key_here',
